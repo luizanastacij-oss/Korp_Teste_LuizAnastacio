@@ -1,0 +1,41 @@
+<div class="page">
+  <h2>Nova Nota Fiscal</h2>
+
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <div class="card">
+      <div *ngIf="carregandoProdutos" style="display:flex;align-items:center;gap:10px;color:#5c6478;margin-bottom:12px;">
+        <mat-spinner diameter="20"></mat-spinner>
+        <span>Carregando produtos...</span>
+      </div>
+
+      <div formArrayName="itens">
+        <div *ngFor="let item of itens.controls; let i = index" [formGroupName]="i" class="form-row" style="align-items:center;">
+          <mat-form-field appearance="outline" style="flex:2 1 220px;">
+            <mat-label>Produto</mat-label>
+            <select matNativeControl formControlName="produtoId" [disabled]="carregandoProdutos">
+              <option [value]="null" disabled selected>Selecione um produto</option>
+              <option *ngFor="let p of produtos" [value]="p.id">{{ p.codigo }} — {{ p.descricao }}</option>
+            </select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" style="max-width:140px;">
+            <mat-label>Quantidade</mat-label>
+            <input matInput type="number" formControlName="quantidade" />
+          </mat-form-field>
+          <button mat-icon-button type="button" color="warn" (click)="removerItem(i)" [disabled]="itens.length === 1" style="margin-top:4px;">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <button mat-stroked-button type="button" (click)="adicionarItem()">+ Adicionar item</button>
+    </div>
+
+    <div class="toolbar-row">
+      <a mat-stroked-button routerLink="/notas-fiscais">Cancelar</a>
+      <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || salvando" style="min-width:170px;">
+        <mat-spinner *ngIf="salvando" diameter="18" style="display:inline-block;margin:0 auto;"></mat-spinner>
+        <span *ngIf="!salvando">Salvar nota (Aberta)</span>
+      </button>
+    </div>
+  </form>
+</div>

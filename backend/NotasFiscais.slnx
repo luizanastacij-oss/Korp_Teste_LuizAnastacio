@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Servico.Estoque/">
+    <Project Path="src/Servico.Estoque/Servico.Estoque.Api/Servico.Estoque.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Servico.Faturamento/">
+    <Project Path="src/Servico.Faturamento/Servico.Faturamento.Api/Servico.Faturamento.Api.csproj" />
+  </Folder>
+</Solution>

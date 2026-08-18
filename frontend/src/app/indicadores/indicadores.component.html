@@ -1,0 +1,65 @@
+﻿<div class="page">
+  <h2>Indicadores</h2>
+
+  <div *ngIf="carregando" style="display:flex;align-items:center;gap:10px;padding:24px;color:#5c6478;">
+    <mat-spinner diameter="24"></mat-spinner>
+    <span>Calculando indicadores...</span>
+  </div>
+
+  <ng-container *ngIf="!carregando">
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-value">{{ totalProdutos }}</div>
+        <div class="kpi-label">Produtos cadastrados</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">{{ saldoTotal }}</div>
+        <div class="kpi-label">Saldo total em estoque</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">{{ notasAbertas }}</div>
+        <div class="kpi-label">Notas abertas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">{{ notasFechadas }}</div>
+        <div class="kpi-label">Notas fechadas</div>
+      </div>
+    </div>
+
+    <div class="card" *ngIf="insights.length > 0" style="margin-bottom:16px;">
+      <h3 style="display:flex;align-items:center;gap:8px;">Insights automaticos</h3>
+      <div *ngFor="let i of insights" class="insight-row" [class.insight-alerta]="i.nivel === 'alerta'">
+        <span class="insight-icon">{{ i.nivel === 'alerta' ? '!' : 'i' }}</span>
+        <span><b>{{ i.codigo }}</b> - {{ i.mensagem }}</span>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="card chart-card">
+        <h3>Top produtos por saldo em estoque</h3>
+        <div *ngIf="topProdutos.length === 0" style="color:#8891a5;">Nenhum produto cadastrado ainda.</div>
+        <div class="bar-row" *ngFor="let p of topProdutos">
+          <span class="bar-label" [title]="p.descricao">{{ p.codigo }}</span>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="p.percentual"></div>
+          </div>
+          <span class="bar-value">{{ p.saldo }}</span>
+        </div>
+      </div>
+
+      <div class="card chart-card" style="text-align:center;">
+        <h3>Notas: Abertas x Fechadas</h3>
+        <div *ngIf="totalNotas === 0" style="color:#8891a5;">Nenhuma nota fiscal cadastrada ainda.</div>
+        <ng-container *ngIf="totalNotas > 0">
+          <div class="donut" [style.background]="donutBackground">
+            <div class="donut-hole">{{ totalNotas }}</div>
+          </div>
+          <div class="donut-legend">
+            <span><i class="dot" style="background:#2f6bed;"></i> Abertas ({{ notasAbertas }})</span>
+            <span><i class="dot" style="background:#cbd5e8;"></i> Fechadas ({{ notasFechadas }})</span>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </ng-container>
+</div>

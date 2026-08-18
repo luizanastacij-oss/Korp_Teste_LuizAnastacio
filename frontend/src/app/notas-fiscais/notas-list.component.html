@@ -1,0 +1,57 @@
+<div class="page">
+  <div class="toolbar-row">
+    <h2 style="margin:0;">Notas Fiscais</h2>
+    <a mat-flat-button color="primary" routerLink="/notas-fiscais/nova">+ Nova nota</a>
+  </div>
+
+  <div class="card" style="padding:0; overflow-x:auto;">
+    <div style="padding:14px 16px 0;">
+      <mat-form-field appearance="outline" style="width:200px;">
+        <mat-label>Status</mat-label>
+        <mat-select [formControl]="filtroStatus">
+          <mat-option value="todas">Todas</mat-option>
+          <mat-option value="Aberta">Abertas</mat-option>
+          <mat-option value="Fechada">Fechadas</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="carregando" style="display:flex;align-items:center;gap:10px;padding:24px;color:#5c6478;">
+      <mat-spinner diameter="22"></mat-spinner>
+      <span>Carregando notas fiscais...</span>
+    </div>
+
+    <table mat-table [dataSource]="notasFiltradas" *ngIf="!carregando">
+      <ng-container matColumnDef="numero">
+        <th mat-header-cell *matHeaderCellDef>Número</th>
+        <td mat-cell *matCellDef="let n">{{ n.numero }}</td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let n">
+          <mat-chip [color]="n.status === 'Aberta' ? 'primary' : undefined">{{ n.status }}</mat-chip>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="itens">
+        <th mat-header-cell *matHeaderCellDef>Itens</th>
+        <td mat-cell *matCellDef="let n">{{ n.itens.length }}</td>
+      </ng-container>
+      <ng-container matColumnDef="acao">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let n">
+          <button mat-stroked-button color="primary"
+                  [disabled]="n.status !== 'Aberta' || imprimindoId === n.id"
+                  (click)="imprimir(n)" style="min-width:100px;">
+            <mat-spinner *ngIf="imprimindoId === n.id" diameter="16" style="display:inline-block;margin:0 auto;"></mat-spinner>
+            <span *ngIf="imprimindoId !== n.id">Imprimir</span>
+          </button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+      <tr mat-row *matRowDef="let row; columns: colunas;"></tr>
+    </table>
+    <div *ngIf="!carregando && notasFiltradas.length === 0" style="padding:24px;text-align:center;color:#8891a5;">
+      Nenhuma nota fiscal encontrada.
+    </div>
+  </div>
+</div>
